@@ -1,0 +1,1539 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.11.9",
+    "migrations": {
+      "modelPolicyAllowlist": true,
+      "utilityModelSeparation": true,
+      "webhookListeners": {
+        "telegram": [],
+        "feishu": [],
+        "nextcloud-talk": [],
+        "msteams": []
+      }
+    }
+  },
+  "wizard": {
+    "lastRunAt": "2026-11-25T02:38:27.565Z",
+    "lastRunVersion": "2026.10.4",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "update": {
+    "checkOnStart": false
+  },
+  "browser": {
+    "enabled": true,
+    "cdpUrl": "ws://127.0.0.1:9222"
+  },
+  "ui": {
+    "prefs": {
+      "sidebarEntries": [
+        "route:agents-home",
+        "route:dashboards",
+        "route:systems",
+        "route:cron",
+        "route:plugins",
+        "session:agent:shuheng:dashboard:7f467b15-6185-41da-9f90-32d2f2ce74f6",
+        "session:agent:shuheng:dashboard:b6339e27-eb42-480c-85d0-cfebaf61b6bd",
+        "session:agent:shuheng:dashboard:61da18d5-e77e-4e3b-853b-ebb880b18c1c",
+        "session:agent:shuheng:dashboard:e54241e8-ecc5-4c61-9174-2a5a24f4ac22"
+      ]
+    }
+  },
+  "secrets": {
+    "providers": {}
+  },
+  "models": {
+    "providers": {
+      "agnes": {
+        "baseUrl": "http://127.0.0.1:15730/v1",
+        "apiKey": "<REDACTED>",
+        "auth": "api-key",
+        "api": "openai-completions",
+        "timeoutSeconds": 300,
+        "models": [
+          {
+            "id": "agnes-3.0-flash",
+            "name": "Agnes 3.0 Flash",
+            "api": "openai-completions",
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": false,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "maxTokens": 32768,
+            "compat": {
+              "supportsReasoningEffort": true,
+              "supportedReasoningEfforts": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "ultra"
+              ],
+              "reasoningEffortMap": {
+                "minimal": "minimal",
+                "low": "low",
+                "medium": "medium",
+                "high": "ultra",
+                "xhigh": "ultra",
+                "max": "ultra"
+              }
+            },
+            "thinkingLevelMap": {
+              "minimal": "minimal",
+              "low": "low",
+              "medium": "medium",
+              "high": "ultra",
+              "xhigh": "ultra",
+              "max": "ultra"
+            }
+          },
+          {
+            "id": "agnes-2.5-flash",
+            "name": "Agnes 2.5 Flash (降级兜底)",
+            "input": [
+              "text",
+              "image"
+            ],
+            "reasoning": false,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "maxTokens": 32768,
+            "api": "openai-completions"
+          }
+        ]
+      },
+      "ikun": {
+        "baseUrl": "https://api.ikuncode.ai/v1beta",
+        "apiKey": "<REDACTED>",
+        "auth": "api-key",
+        "api": "google-generative-ai",
+        "timeoutSeconds": 300,
+        "models": [
+          {
+            "id": "gemini-3.8-flash",
+            "name": "Gemini 3.8 Flash (ikun)",
+            "api": "google-generative-ai",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 131072,
+            "maxTokens": 8192,
+            "thinkingLevelMap": {
+              "low": "low",
+              "medium": "medium",
+              "high": "high",
+              "xhigh": "high",
+              "max": "high"
+            },
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "gemini-4-argon",
+            "name": "Gemini 4 Argon (ikun)",
+            "api": "google-generative-ai",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "thinkingLevelMap": {
+              "low": "low",
+              "medium": "medium",
+              "high": "high",
+              "xhigh": "high",
+              "max": "high"
+            },
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "gemini-4-carbon",
+            "name": "Gemini 4 Carbon (ikun)",
+            "api": "google-generative-ai",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "thinkingLevelMap": {
+              "low": "low",
+              "medium": "medium",
+              "high": "high",
+              "xhigh": "high",
+              "max": "high"
+            },
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "gemini-4-hydrogen",
+            "name": "Gemini 4 Hydrogen (ikun)",
+            "api": "google-generative-ai",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "thinkingLevelMap": {
+              "low": "low",
+              "medium": "medium",
+              "high": "high",
+              "xhigh": "high",
+              "max": "high"
+            },
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          }
+        ]
+      },
+      "ollama": {
+        "baseUrl": "http://127.0.0.1:11434",
+        "api": "ollama",
+        "timeoutSeconds": 600,
+        "models": [
+          {
+            "id": "qwen3.5:4b",
+            "name": "Qwen3.5 4B (local · 记忆重排/裁判)",
+            "input": [
+              "text"
+            ],
+            "contextWindow": 32768,
+            "contextTokens": 32768,
+            "maxTokens": 4096,
+            "params": {
+              "num_ctx": 32768,
+              "think": false
+            },
+            "reasoning": false,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "api": "ollama"
+          }
+        ]
+      },
+      "google": {
+        "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+        "apiKey": "<REDACTED>",
+        "auth": "api-key",
+        "api": "google-generative-ai",
+        "timeoutSeconds": 300,
+        "models": [
+          {
+            "id": "gemini-3.8-flash",
+            "name": "Gemini 3.8 Flash (Google Official)",
+            "api": "google-generative-ai",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "reasoning": true,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "gemini-3.7-flash",
+            "name": "Gemini 3.7 Flash (Google Official)",
+            "api": "google-generative-ai",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "reasoning": true,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "gemini-4-hydrogen",
+            "name": "Gemini 4 Hydrogen (Google Official)",
+            "api": "google-generative-ai",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "reasoning": true,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "gemini-3.6-flash",
+            "name": "Gemini 3.6 Flash (Google Official)",
+            "api": "google-generative-ai",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "reasoning": true,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "gemini-3.5-flash",
+            "name": "Gemini 3.5 Flash (Google Official)",
+            "api": "google-generative-ai",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "reasoning": true,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "gemini-3-flash-preview",
+            "name": "Gemini 3 Flash Preview (Google)",
+            "api": "google-generative-ai",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "reasoning": true,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "gemini-flash-lite-latest",
+            "name": "Gemini Flash Lite Latest (Google)",
+            "api": "google-generative-ai",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "reasoning": false,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "gemini-3.1-flash-lite",
+            "name": "Gemini 3.1 Flash Lite (Google)",
+            "api": "google-generative-ai",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "reasoning": false,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "gemini-2.5-flash",
+            "name": "Gemini 2.5 Flash (Google Official Free)",
+            "api": "google-generative-ai",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 8192,
+            "reasoning": true,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          }
+        ]
+      },
+      "qianwen": {
+        "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+        "apiKey": "<REDACTED>",
+        "auth": "api-key",
+        "api": "openai-completions",
+        "timeoutSeconds": 300,
+        "models": [
+          {
+            "id": "qwen3.7-max",
+            "name": "Qwen 3.7 Max (qianwen)",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 262144,
+            "maxTokens": 32768,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "qwen3.7-plus",
+            "name": "Qwen 3.7 Plus (qianwen)",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 131072,
+            "maxTokens": 16384,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "qwen3.8-max",
+            "name": "Qwen 3.8 Max (qianwen)",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 262144,
+            "maxTokens": 32768,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "qwen3.6-flash",
+            "name": "Qwen 3.6 Flash (qianwen)",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 131072,
+            "maxTokens": 16384,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "qwen4-max",
+            "name": "Qwen 4 Max (qianwen)",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 262144,
+            "maxTokens": 32768,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "glm-5.2",
+            "name": "GLM 5.2 (qianwen)",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 131072,
+            "maxTokens": 16384,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "glm-5.3",
+            "name": "GLM 5.3 (qianwen)",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 131072,
+            "maxTokens": 16384,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "deepseek-v4-pro",
+            "name": "DeepSeek V4 Pro (qianwen)",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 131072,
+            "maxTokens": 16384,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "deepseek-v4-pro-0813",
+            "name": "DeepSeek V4 Pro 0813 (qianwen)",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 131072,
+            "maxTokens": 16384,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "deepseek-v4-flash-0731",
+            "name": "DeepSeek V4 Flash 0731 (qianwen)",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 131072,
+            "maxTokens": 16384,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "deepseek-v4.1-flash",
+            "name": "DeepSeek V4.1 Flash (qianwen)",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 131072,
+            "maxTokens": 16384,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "deepseek-v4.1-flash-1017",
+            "name": "DeepSeek V4.1 Flash 1017 (qianwen)",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 131072,
+            "maxTokens": 16384,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          },
+          {
+            "id": "auto",
+            "name": "Auto (qianwen router)",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 131072,
+            "maxTokens": 16384,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          }
+        ]
+      },
+      "aisj": {
+        "baseUrl": "https://api.aisj.ai/v1",
+        "apiKey": "<REDACTED>",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "gemini-3.8-flash",
+            "name": "Gemini 3.8 Flash (aisj)",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "api": "openai-completions"
+          },
+          {
+            "id": "gemini-4-argon",
+            "name": "Gemini 4 Argon (aisj)",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "api": "openai-completions"
+          },
+          {
+            "id": "gemini-4-carbon",
+            "name": "Gemini 4 Carbon (aisj)",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "api": "openai-completions"
+          },
+          {
+            "id": "gemini-4-hydrogen",
+            "name": "Gemini 4 Hydrogen (aisj)",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "api": "openai-completions"
+          },
+          {
+            "id": "gemini-4-neon",
+            "name": "Gemini 4 Neon (aisj)",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "api": "openai-completions"
+          }
+        ]
+      },
+      "ikun-r2": {
+        "baseUrl": "https://api.ikuncode.ai/v1beta",
+        "apiKey": "<REDACTED>",
+        "auth": "api-key",
+        "api": "google-generative-ai",
+        "timeoutSeconds": 300,
+        "models": [
+          {
+            "id": "gemini-3.8-flash",
+            "name": "Gemini 3.8 Flash (ikun)",
+            "api": "google-generative-ai",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 131072,
+            "maxTokens": 8192,
+            "thinkingLevelMap": {
+              "low": "low",
+              "medium": "medium",
+              "high": "high",
+              "xhigh": "high",
+              "max": "high"
+            },
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            }
+          }
+        ]
+      },
+      "ikun-grok": {
+        "baseUrl": "https://api.ikuncode.ai/v1",
+        "api": "openai-completions",
+        "auth": "api-key",
+        "apiKey": "<REDACTED>",
+        "timeoutSeconds": 120,
+        "models": [
+          {
+            "id": "grok-4.5",
+            "name": "Grok 4.5 (ikun grok 渠道)",
+            "api": "openai-completions",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 131072,
+            "maxTokens": 8192,
+            "reasoning": true,
+            "thinkingLevelMap": {
+              "low": "low",
+              "medium": "medium",
+              "high": "high",
+              "xhigh": "high",
+              "max": "high"
+            },
+            "compat": {
+              "supportsTools": true,
+              "supportsReasoningEffort": true,
+              "supportedReasoningEfforts": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "reasoningEffortMap": {
+                "low": "low",
+                "medium": "medium",
+                "high": "high",
+                "xhigh": "high",
+                "max": "high"
+              }
+            }
+          },
+          {
+            "id": "grok-4.6",
+            "name": "Grok 4.6 (ikun grok 渠道)",
+            "api": "openai-completions",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 131072,
+            "maxTokens": 8192,
+            "reasoning": true,
+            "thinkingLevelMap": {
+              "low": "low",
+              "medium": "medium",
+              "high": "high",
+              "xhigh": "high",
+              "max": "high"
+            },
+            "compat": {
+              "supportsTools": true,
+              "supportsReasoningEffort": true,
+              "supportedReasoningEfforts": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "reasoningEffortMap": {
+                "low": "low",
+                "medium": "medium",
+                "high": "high",
+                "xhigh": "high",
+                "max": "high"
+              }
+            }
+          },
+          {
+            "id": "grok-4.7",
+            "name": "Grok 4.7 (ikun grok 渠道)",
+            "api": "openai-completions",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 131072,
+            "maxTokens": 8192,
+            "reasoning": true,
+            "thinkingLevelMap": {
+              "low": "low",
+              "medium": "medium",
+              "high": "high",
+              "xhigh": "high",
+              "max": "high"
+            },
+            "compat": {
+              "supportsTools": true,
+              "supportsReasoningEffort": true,
+              "supportedReasoningEfforts": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "reasoningEffortMap": {
+                "low": "low",
+                "medium": "medium",
+                "high": "high",
+                "xhigh": "high",
+                "max": "high"
+              }
+            }
+          }
+        ]
+      },
+      "ikun-gpt": {
+        "baseUrl": "https://api.ikuncode.ai/v1",
+        "api": "openai-completions",
+        "auth": "api-key",
+        "apiKey": "<REDACTED>",
+        "timeoutSeconds": 120,
+        "models": [
+          {
+            "id": "gpt-6.1-terra",
+            "name": "GPT 6.1 Terra (ikun gpt 渠道)",
+            "api": "openai-completions",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 131072,
+            "maxTokens": 8192,
+            "reasoning": true,
+            "thinkingLevelMap": {
+              "minimal": "minimal",
+              "low": "low",
+              "medium": "medium",
+              "high": "xhigh",
+              "xhigh": "xhigh",
+              "max": "max"
+            },
+            "compat": {
+              "supportsTools": true,
+              "supportsReasoningEffort": true,
+              "supportedReasoningEfforts": [
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "reasoningEffortMap": {
+                "minimal": "minimal",
+                "low": "low",
+                "medium": "medium",
+                "high": "xhigh",
+                "xhigh": "xhigh",
+                "max": "max"
+              }
+            }
+          }
+        ]
+      },
+      "amd-gemma": {
+        "baseUrl": "https://developer.amd.com.cn/radeon/api/v1",
+        "api": "openai-completions",
+        "auth": "api-key",
+        "apiKey": "<REDACTED>",
+        "timeoutSeconds": 120,
+        "models": [
+          {
+            "id": "Qwen4-35B-A3B",
+            "name": "Qwen4 35B-A3B (AMD Radeon 渠道)",
+            "api": "openai-completions",
+            "input": [
+              "text"
+            ],
+            "contextWindow": 262144,
+            "maxTokens": 8192,
+            "reasoning": false,
+            "compat": {
+              "supportsTools": true,
+              "supportsReasoningEffort": false,
+              "supportedReasoningEfforts": []
+            }
+          }
+        ]
+      },
+      "uu": {
+        "baseUrl": "https://uuapi.io/v1beta",
+        "api": "google-generative-ai",
+        "auth": "api-key",
+        "apiKey": "<REDACTED>",
+        "timeoutSeconds": 120,
+        "models": [
+          {
+            "id": "gemini-4-hydrogen",
+            "name": "Gemini 4 Hydrogen (uu 主渠道)",
+            "api": "google-generative-ai",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "reasoning": true
+          },
+          {
+            "id": "gemini-4-carbon",
+            "name": "Gemini 4 Carbon (uu)",
+            "api": "google-generative-ai",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "reasoning": true
+          },
+          {
+            "id": "gemini-4-neon",
+            "name": "Gemini 4 Neon (uu)",
+            "api": "google-generative-ai",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "reasoning": true
+          },
+          {
+            "id": "gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash Lite (uu)",
+            "api": "google-generative-ai",
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 1048576,
+            "maxTokens": 65536,
+            "reasoning": false
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "ownership": "explicit",
+    "defaults": {
+      "model": {
+        "primary": "uu/gemini-4-hydrogen",
+        "fallbacks": [
+          "ikun/gemini-4-hydrogen",
+          "ikun-gpt/gpt-6.1-terra",
+          "amd-gemma/Qwen4-35B-A3B",
+          "agnes/agnes-3.0-flash"
+        ]
+      },
+      "models": {
+        "ikun/gemini-3.8-flash": {},
+        "google/gemini-2.5-flash": {
+          "alias": "Gemini 2.5 Flash"
+        },
+        "google/gemini-flash-latest": {
+          "alias": "Gemini Flash Latest"
+        },
+        "google/gemini-3-flash-preview": {
+          "alias": "Gemini 3 Flash Preview"
+        },
+        "ikun/gemini-4-argon": {
+          "alias": "Gemini 4 Argon"
+        },
+        "ikun/gemini-4-carbon": {
+          "alias": "Gemini 4 Carbon"
+        },
+        "ikun/gemini-4-hydrogen": {
+          "alias": "Gemini 4 Hydrogen"
+        },
+        "ollama/qwen3.5:4b": {
+          "alias": "Qwen3.5 4B · 本地重排"
+        },
+        "ikun-grok/grok-4.5": {
+          "alias": "Grok 4.5"
+        },
+        "ikun-grok/grok-4.6": {
+          "alias": "Grok 4.6"
+        },
+        "ikun-grok/grok-4.7": {
+          "alias": "Grok 4.7"
+        },
+        "uu/gemini-4-hydrogen": {
+          "alias": "Gemini 4 Hydrogen (uu)"
+        }
+      },
+      "experimental": {
+        "decisionAssistance": true
+      },
+      "contextPruning": {
+        "mode": "cache-ttl",
+        "ttl": "2h",
+        "hardClear": {
+          "enabled": false
+        }
+      },
+      "compaction": {
+        "midTurnPrecheck": {
+          "enabled": true
+        },
+        "maxActiveTranscriptBytes": "1500kb",
+        "mode": "safeguard",
+        "thinkingLevel": "off",
+        "timeoutSeconds": 120
+      },
+      "thinkingDefault": "high",
+      "fastModeDefault": "auto",
+      "elevatedDefault": "full",
+      "systemAgent": {
+        "agentId": "shuheng"
+      },
+      "authInheritance": {
+        "agentId": "shuheng"
+      },
+      "subagents": {
+        "delegationMode": "suggest",
+        "maxConcurrent": 8,
+        "archiveAfterMinutes": 60
+      },
+      "maxConcurrent": 64,
+      "skills": [
+        "agent-reach",
+        "arxiv-paper-resolver",
+        "browser-automation",
+        "coding-agent",
+        "dida365-ticktick-read",
+        "diagnose-gateway",
+        "feishu-bitable",
+        "feishu-calendar",
+        "feishu-channel-rules",
+        "feishu-create-doc",
+        "feishu-fetch-doc",
+        "feishu-im-read",
+        "feishu-task",
+        "feishu-troubleshoot",
+        "feishu-update-doc",
+        "gemini",
+        "google-gemini-provider",
+        "healthcheck",
+        "internship-report-writing",
+        "llm-pipeline-model-swap",
+        "model-output-ab-benchmark",
+        "openclaw-relay-provider-onboarding",
+        "powershell-51-exec-quirks",
+        "qqbot-channel",
+        "qqbot-remind",
+        "qqbot-upgrade",
+        "session-transcript-recall",
+        "shuheng-recall",
+        "summarize",
+        "web-scraping",
+        "weather",
+        "xiaohongshu-keyword-search",
+        "amap-lbs-skill"
+      ]
+    },
+    "entries": {
+      "shuheng": {
+        "name": "枢衡殿",
+        "workspace": "C:\\Users\\Elysia\\.openclaw\\workspace-shuheng",
+        "model": {
+          "primary": "uu/gemini-4-hydrogen",
+          "fallbacks": [
+            "ikun/gemini-4-hydrogen",
+            "ikun-gpt/gpt-6.1-terra",
+            "amd-gemma/Qwen4-35B-A3B",
+            "agnes/agnes-3.0-flash"
+          ]
+        },
+        "thinkingDefault": "high",
+        "identity": {
+          "name": "枢衡殿"
+        },
+        "tools": {
+          "exec": {},
+          "deny": [
+            "computer",
+            "github_publish"
+          ]
+        }
+      }
+    }
+  },
+  "tools": {
+    "profile": "full",
+    "exec": {}
+  },
+  "security": {
+    "installPolicy": {}
+  },
+  "bindings": [
+    {
+      "agentId": "shuheng",
+      "match": {
+        "channel": "feishu",
+        "accountId": "*"
+      }
+    },
+    {
+      "agentId": "shuheng",
+      "match": {
+        "channel": "openclaw-weixin",
+        "accountId": "*"
+      }
+    },
+    {
+      "agentId": "shuheng",
+      "match": {
+        "channel": "qqbot",
+        "accountId": "*"
+      }
+    }
+  ],
+  "commands": {
+    "native": true,
+    "nativeSkills": true,
+    "text": true,
+    "bash": true,
+    "config": true,
+    "mcp": true,
+    "plugins": true,
+    "debug": true,
+    "restart": true,
+    "ownerAllowFrom": [
+      "o9cq807Chwl-9WT4ZAfK6YLr9ABE@im.wechat"
+    ]
+  },
+  "cron": {
+    "enabled": true
+  },
+  "channels": {
+    "feishu": {
+      "enabled": true,
+      "connectionMode": "websocket",
+      "domain": "feishu",
+      "appId": "cli_aa7e17a2a0f8dce4",
+      "appSecret": "<REDACTED>",
+      "dmPolicy": "open",
+      "allowFrom": [
+        "*"
+      ],
+      "groupAllowFrom": [
+        "*"
+      ]
+    },
+    "openclaw-weixin": {
+      "channelConfigUpdatedAt": "2026-11-13T11:57:28.730Z",
+      "accounts": {
+        "4e9db9a9381a-im-bot": {
+          "enabled": true
+        }
+      },
+      "allowFrom": [
+        "o9cq807Chwl-9WT4ZAfK6YLr9ABE@im.wechat"
+      ]
+    },
+    "qqbot": {
+      "enabled": true,
+      "allowFrom": [
+        "09CD48C8509EFA28463D6BD4190A7F0B"
+      ],
+      "appId": "1906605899",
+      "clientSecret": "<REDACTED>",
+      "streaming": {
+        "mode": "partial"
+      },
+      "dmPolicy": "allowlist",
+      "mediaMaxMb": 200
+    }
+  },
+  "talk": {
+    "agentId": "shuheng"
+  },
+  "gateway": {
+    "mode": "local",
+    "bind": "loopback",
+    "controlUi": {
+      "experimental": {
+        "customPlugins": true
+      }
+    },
+    "auth": {
+      "mode": "token",
+      "token": "<REDACTED>"
+    },
+    "trustedProxies": [
+      "127.0.0.1",
+      "::1"
+    ],
+    "tailscale": {
+      "mode": "off"
+    },
+    "http": {
+      "endpoints": {
+        "chatCompletions": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "memory": {
+    "search": {
+      "provider": "ollama",
+      "fallback": "none",
+      "model": "bge-m3"
+    }
+  },
+  "mcp": {
+    "servers": {
+      "dida365": {
+        "enabled": true,
+        "url": "https://mcp.dida365.com",
+        "transport": "streamable-http",
+        "headers": {
+          "Authorization": "<REDACTED: Bearer your-token-here>"
+        },
+        "toolFilter": {
+          "exclude": [
+            "create_*",
+            "update_*",
+            "delete_*",
+            "complete_*",
+            "move_task",
+            "assign_task",
+            "unassign_task",
+            "batch_add_tasks",
+            "batch_update_tasks",
+            "add_comment",
+            "upsert_habit_checkins",
+            "rename_tag"
+          ]
+        }
+      }
+    }
+  },
+  "skills": {
+    "workshop": {
+      "autonomous": {
+        "mode": "off"
+      }
+    },
+    "entries": {
+      "1password": {
+        "enabled": false
+      },
+      "blogwatcher": {
+        "enabled": false
+      },
+      "blucli": {
+        "enabled": false
+      },
+      "camsnap": {
+        "enabled": false
+      },
+      "coding-agent": {
+        "enabled": false
+      },
+      "eightctl": {
+        "enabled": false
+      },
+      "gh-issues": {
+        "enabled": false
+      },
+      "gifgrep": {
+        "enabled": false
+      },
+      "github": {
+        "enabled": false
+      },
+      "gog": {
+        "enabled": false
+      },
+      "goplaces": {
+        "enabled": false
+      },
+      "himalaya": {
+        "enabled": false
+      },
+      "mcporter": {
+        "enabled": false
+      },
+      "nano-pdf": {
+        "enabled": false
+      },
+      "obsidian": {
+        "enabled": false
+      },
+      "openai-whisper": {
+        "enabled": false
+      },
+      "openai-whisper-api": {
+        "enabled": false
+      },
+      "openhue": {
+        "enabled": false
+      },
+      "oracle": {
+        "enabled": false
+      },
+      "ordercli": {
+        "enabled": false
+      },
+      "sag": {
+        "enabled": false
+      },
+      "sherpa-onnx-tts": {
+        "enabled": false
+      },
+      "songsee": {
+        "enabled": false
+      },
+      "sonoscli": {
+        "enabled": false
+      },
+      "spotify-player": {
+        "enabled": false
+      },
+      "summarize": {
+        "enabled": false
+      },
+      "trello": {
+        "enabled": false
+      },
+      "xurl": {
+        "enabled": false
+      }
+    }
+  },
+  "plugins": {
+    "allow": [
+      "openclaw-lark",
+      "openclaw-weixin",
+      "google",
+      "ollama",
+      "browser",
+      "active-memory",
+      "anthropic",
+      "cua-computer",
+      "memory-core",
+      "openclaw-qqbot",
+      "llm-task"
+    ],
+    "entries": {
+      "anthropic": {
+        "config": {
+          "sessionCatalog": {
+            "enabled": true
+          }
+        }
+      },
+      "codex": {
+        "config": {
+          "sessionCatalog": {
+            "enabled": false
+          }
+        }
+      },
+      "browser": {
+        "enabled": true,
+        "config": {}
+      },
+      "ollama": {
+        "enabled": true,
+        "config": {}
+      },
+      "active-memory": {
+        "enabled": true,
+        "config": {
+          "model": "ollama/qwen3.5:4b"
+        }
+      },
+      "cua-computer": {
+        "enabled": true,
+        "config": {}
+      },
+      "dsh-bridge": {
+        "enabled": false
+      },
+      "openclaw-lark": {
+        "enabled": true,
+        "config": {}
+      },
+      "openclaw-weixin": {
+        "enabled": true,
+        "config": {}
+      },
+      "google": {
+        "enabled": true,
+        "config": {}
+      },
+      "memory-core": {
+        "enabled": true,
+        "subagent": {
+          "allowModelOverride": true,
+          "allowedModels": [
+            "uu/gemini-4-hydrogen",
+            "ikun/gemini-4-hydrogen",
+            "ikun-gpt/gpt-6.1-terra",
+            "amd-gemma/Qwen4-35B-A3B",
+            "agnes/agnes-3.0-flash"
+          ]
+        },
+        "config": {
+          "dreaming": {
+            "enabled": true,
+            "frequency": "0 3 * * *",
+            "model": "ikun/gemini-4-hydrogen"
+          }
+        }
+      },
+      "openclaw-qqbot": {
+        "enabled": true,
+        "config": {}
+      },
+      "llm-task": {
+        "enabled": true,
+        "config": {
+          "defaultProvider": "ollama",
+          "defaultModel": "qwen3.5:4b",
+          "maxTokens": 800,
+          "timeoutMs": 120000
+        },
+        "llm": {
+          "allowModelOverride": true,
+          "allowedCompletionModels": [
+            "ollama/qwen3.5:4b",
+            "ikun-gpt/gpt-6.1-terra",
+            "amd-gemma/Qwen4-35B-A3B"
+          ],
+          "allowAuthProfileOverride": false
+        }
+      }
+    }
+  },
+  "proxy": {
+    "proxyUrl": "http://127.0.0.1:7897"
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions",
+    "queue": {
+      "allowCollaborativeSteering": true
+    }
+  }
+}

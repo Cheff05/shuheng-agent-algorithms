@@ -1,0 +1,36 @@
+# ── 绝不上传（私人数据与凭据） ──
+memory/
+knowledge/
+data/
+DREAMS.md
+USER.md
+token-ledger/
+self_iteration/
+thinking/
+media/
+tmp/
+tmp-archive-*/
+workspace*/
+*.bak*
+*.sqlite
+*.db
+*.jpg
+*.jpeg
+*.png
+*.exe
+
+# ── 凭据与密钥形态 ──
+secrets/
+credentials/
+*.key
+*.secret
+.env
+.env.*
+*_token*
+*_key.json
+
+# ── 运行垃圾 ──
+__pycache__/
+node_modules/
+*.log
+.temp/
